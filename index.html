@@ -2114,3 +2114,16 @@ document.addEventListener("click", function (e) {
   if (open) e.stopPropagation();
 }, true);
 </script>
+<script>
+document.querySelectorAll('input[type=password]').forEach(function(i){
+  var w=document.createElement('div');
+  w.style.position='relative';
+  i.parentNode.insertBefore(w,i);
+  w.appendChild(i);
+  var b=document.createElement('span');
+  b.textContent='👁';
+  b.style.cssText='position:absolute;right:14px;top:50%;transform:translateY(-50%);cursor:pointer;font-size:18px;color:#333;z-index:3';
+  b.onclick=function(){i.type=i.type==='password'?'text':'password';};
+  w.appendChild(b);
+});
+</script>
